@@ -10,8 +10,8 @@ from src.components.model_factory import load_models
 from src.components.model_training import mod_call
 from src.components.model_tuning import tuning
 from src.components.model_evaluation import mod_evaluation
-from src.components.copied_experiment_tracking import log_experiment
-
+from src.components.experiment_tracking import log_exp
+from src.components.handle_unknown import apply_smote
 
 def main():
     data=load_data()
@@ -23,12 +23,12 @@ def main():
     preprocess=create_preprocess(num_data,cat_data)
     X_train,X_test,preprocess=call_preprocess(X_train,X_test,num_data,cat_data)
     y_train,y_test=encode_y(y_train,y_test)
-    print("Testing the error")
+    X_train_bal,y_train_bal=apply_smote(X_train,y_train)
     mod_call(X_train,X_test,y_train,y_test)
-    best_model_name, best_model, best_param,best_score,tune=tuning(X_train,y_train)
+    best_model_name, best_model, best_param,best_score,tune=tuning(X_train_bal,y_train_bal)
     result=mod_evaluation(best_model,best_model_name,
                           X_test,y_test)
-    log_experiment(best_model,best_model_name,result)
+    #log_exp(best_model,best_model_name,result)
 
 
 

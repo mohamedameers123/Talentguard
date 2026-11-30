@@ -49,10 +49,6 @@ def mod_call(X_train,X_test,y_train,y_test):
                                                  y_train,y_test)
     print(lb)
     print("This is model training testing ")
-    print("lalalallalalalalalallllaaaa".center(70))
-    print("best_model",best_model)
-    print("best_model_name",best_model_name)
-    print("lalalalalalallala".center(70))
     save_models(best_model,best_model_name)
     print(best_model_name,best_model)
 
