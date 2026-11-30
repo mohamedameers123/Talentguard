@@ -11,7 +11,7 @@ from src.components.model_training import mod_call
 from src.components.model_tuning import tuning
 from src.components.model_evaluation import mod_evaluation
 from src.components.experiment_tracking import log_exp
-from src.components.handle_unknown import apply_smote
+from src.components.handle_imbalance import apply_smote
 
 def main():
     data=load_data()
@@ -28,7 +28,7 @@ def main():
     best_model_name, best_model, best_param,best_score,tune=tuning(X_train_bal,y_train_bal)
     result=mod_evaluation(best_model,best_model_name,
                           X_test,y_test)
-    #log_exp(best_model,best_model_name,result)
+    log_exp(best_model,best_model_name,result)
 
 
 
