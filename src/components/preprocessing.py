@@ -1,3 +1,5 @@
+import pandas as pd
+
 from src.components.data_load import load_data
 from src.components.feature_target import feature_targets
 from pandas import pandas

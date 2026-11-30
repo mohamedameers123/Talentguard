@@ -20,15 +20,23 @@ def main():
     X,y=feature_targets(data)
     cat_data,num_data,target_data=transform_data(data)
     X_train,X_test,y_train,y_test=train_test(X,y)
+    print(type(X_train))
+    print(type(X_test))
     preprocess=create_preprocess(num_data,cat_data)
+    print("This is pre processing")
+    print(preprocess)
     X_train,X_test,preprocess=call_preprocess(X_train,X_test,num_data,cat_data)
     y_train,y_test=encode_y(y_train,y_test)
-    X_train_bal,y_train_bal=apply_smote(X_train,y_train)
+    print(("THis is undere call pre").center(70))
+    print(type(X_train))
+    #X_train_bal,y_train_bal=apply_smote(X_train,y_train)
     mod_call(X_train,X_test,y_train,y_test)
-    best_model_name, best_model, best_param,best_score,tune=tuning(X_train_bal,y_train_bal)
+    print(("THis is undere mod call").center(70))
+    print(type(X_train))
+    best_model_name, best_model, best_param,best_score,tune=tuning(X_train,y_train)
     result=mod_evaluation(best_model,best_model_name,
                           X_test,y_test)
-    log_exp(best_model,best_model_name,result)
+    #log_exp(best_model,best_model_name,result)
 
 
 

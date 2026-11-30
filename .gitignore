@@ -6,3 +6,4 @@
 __pycache__/
 # deleteing the files apart from py
 *.pyc
+mlruns/
