@@ -16,9 +16,8 @@ def log_exp(model,model_name,metrics):
         for metrics_name,metrics_value in metrics.items():
             mlflow.log_metric(metrics_name,metrics_value)
         mlflow.sklearn.log_model(sk_model=model,name=model_name,
-                                 skops_trusted_types=["sklearn.tree._tree.Tree"])
-        #skops_trusted_types na edha trust pannu nu soldrom
-        #edhu sklearn la tree types la tree nra sub type la Tree(Random forest)
+                                 skops_trusted_types=["sklearn.tree._tree.Tree",'imblearn.over_sampling._smote.base.SMOTE', 'imblearn.pipeline.Pipeline'])
+
 
         print(model_name)
         print(exp_name)

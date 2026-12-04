@@ -15,7 +15,7 @@ def model_metrics(model,X_test,y_test):
              "precision":precision_score(y_test,y_pred,zero_division=0),
              "recall":recall_score(y_test,y_pred,zero_division=0),
              "f1":f1_score(y_test,y_pred,zero_division=0),
-             "roc_auc_score":roc_auc_score(y_test,y_pred)}
+             "roc_auc_score":roc_auc_score(y_test,proba)}
     return y_pred,proba,metrics
 
 def display_metrics(metrics):
