@@ -36,8 +36,8 @@ def call_preprocess(X_train,X_test,num,cat):
     return X_train,X_test,preprocess
 def encode_y(y_train,y_test):
     mapping={
-        "Yes":0,
-        "No":1
+        "Yes":1,
+        "No":0
 
     }
     y_train=y_train.replace(mapping)

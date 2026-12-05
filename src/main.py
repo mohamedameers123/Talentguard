@@ -13,6 +13,8 @@ from src.components.model_evaluation import mod_evaluation
 from src.components.experiment_tracking import log_exp
 from src.components.handle_imbalance import apply_smote
 from collections import Counter
+from src.components.pipeline_pred import main_pred
+
 
 
 def main():
@@ -30,14 +32,15 @@ def main():
     X_train,X_test,preprocess=call_preprocess(X_train,X_test,num_data,cat_data)
     y_train,y_test=encode_y(y_train,y_test)
     mod_call(X_train,X_test,y_train,y_test)
-    #X_train_bal,y_train_bal=apply_smote(X_train,y_train)
+    X_train_bal,y_train_bal=apply_smote(X_train,y_train)
     best_model_name, best_model, best_param,best_score,tune=tuning(X_train,y_train)
     result=mod_evaluation(best_model,best_model_name,X_test,y_test)
     print(result)
 
 
-    #log_exp(best_model,best_model_name,result)
 
+    #log_exp(best_model,best_model_name,result)
+    main_pred(best_model_name)
 
 
 
