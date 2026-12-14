@@ -6,7 +6,7 @@ def model_name(name):
     mod_name=name+".pkl"
     return mod_name
 class pred_prob:
-    def __init__(self,mod_name):
+    def __init__(self,mod_name="Random Forest.pkl"):
         self.model=joblib.load(model_tun_path/mod_name)
         self.preprocess=joblib.load(model_path/"preprocessing.pkl")
     def predict(self,emp_data:pd.DataFrame):
@@ -60,4 +60,6 @@ def main_pred(best_mod_name):
         print("Probability:",probability[1])
     else:
         print("Employee likely to stay")
-        print("Probability:",probability[0])
+        print(f"Probability:,{probability[0]*100:.2f}%")
+
+

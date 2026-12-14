@@ -24,16 +24,16 @@ def display_metrics(metrics):
 
 def display_calssification_report(y_test,y_pred):
     report=classification_report(y_test,y_pred,target_names=[
-        "Attrition",
-        "No Attrition"],zero_division=0)
+        "No Attrition",
+        "Attrition"],zero_division=0)
     print("Classification Report :\n")
     print(report)
 
 def display_confusion_matrix(y_test,y_pred):
     cm=confusion_matrix(y_test,y_pred)
     disp=ConfusionMatrixDisplay(confusion_matrix=cm,
-                                display_labels=["Attrition",
-                                                "No Attrition"])
+                                display_labels=["No Attrition",
+                                                "Attrition"])
     disp.plot()
     plt.title("Confusion Matrix")
     plt.tight_layout()
