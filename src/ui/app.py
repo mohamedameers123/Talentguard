@@ -1,7 +1,7 @@
 import streamlit as st
 import requests
 
-API_URL="http://127.0.0.1:8000/predict"
+API_URL="http://host.docker.internal:8000/predict"
 
 st.set_page_config(
     page_title="Employee Attrition Prediction",
@@ -13,6 +13,7 @@ st.title("🧑‍💼 Employee Attrition Prediction System 🧑‍💼")
 st.write(
     "Enter Employee Details and click predict button to check whether the employee is likely to leave or stay"
 )
+
 
 st.divider()
 with st.form("Predict Form"):
@@ -113,6 +114,7 @@ if submit:
             else:
                 st.success(result["result"])
             st.metric("Confidence",f"{result["confidence"]:.2f}%")
+
 
         else:
             st.error("Something went wrong")
